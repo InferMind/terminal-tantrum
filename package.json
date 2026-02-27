@@ -1,0 +1,51 @@
+{
+    "name": "terminal-tantrum",
+    "displayName": "Terminal Tantrum 😡",
+    "description": "Plays a funny sound when your terminal command fails so you can rage in peace.",
+    "version": "0.0.1",
+    "publisher": "raj",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/example/terminal-tantrum"
+    },
+    "engines": {
+        "vscode": "^1.93.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [],
+    "main": "./out/extension.js",
+    "contributes": {
+        "configuration": {
+            "title": "Terminal Tantrum",
+            "properties": {
+                "terminalTantrum.audioFilePath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Absolute path to the audio file (.mp3, .wav) to play when a command fails. Leave empty to attempt a default sound."
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "test": "node ./out/test/runTest.js"
+    },
+    "devDependencies": {
+        "@types/mocha": "^10.0.10",
+        "@types/node": "18.x",
+        "@types/play-sound": "^1.1.2",
+        "@types/sinon": "^21.0.0",
+        "@types/vscode": "^1.93.0",
+        "@vscode/test-electron": "^2.5.2",
+        "mocha": "^11.7.5",
+        "sinon": "^21.0.1",
+        "typescript": "^5.3.3"
+    },
+    "dependencies": {
+        "play-sound": "^1.1.6"
+    }
+}
